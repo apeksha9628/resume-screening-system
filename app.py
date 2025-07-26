@@ -302,7 +302,7 @@ def dashboard_page():
         avg_scores = df[score_categories].mean()
         
         fig = px.bar(x=score_categories, y=avg_scores, title="Average Scores by Category")
-        fig.update_xaxis(tickangle=45)
+        fig.update_layout(xaxis_tickangle=45)
         st.plotly_chart(fig, use_container_width=True)
         
         # Timeline of submissions

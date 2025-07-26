@@ -64,11 +64,24 @@ class TFIDFMatcher:
     def extract_important_keywords(self, text, top_n=20):
         """Extract most important keywords from text using TF-IDF"""
         try:
+            # Handle case where document is too short
+            if len(text.split()) < 2:
+                return []
+            
+            # Create a copy of vectorizer with adjusted parameters for single document
+            single_doc_vectorizer = TfidfVectorizer(
+                max_features=1000,
+                stop_words='english',
+                ngram_range=(1, 2),
+                min_df=1,  # Allow single occurrence
+                max_df=1.0  # Allow all frequencies
+            )
+            
             # Fit TF-IDF on the single document
-            tfidf_matrix = self.vectorizer.fit_transform([text])
+            tfidf_matrix = single_doc_vectorizer.fit_transform([text])
             
             # Get feature names and scores
-            feature_names = self.vectorizer.get_feature_names_out()
+            feature_names = single_doc_vectorizer.get_feature_names_out()
             tfidf_scores = tfidf_matrix.toarray()[0]
             
             # Create keyword-score pairs
