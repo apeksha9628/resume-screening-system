@@ -8,7 +8,8 @@ TECHNICAL_SKILLS = {
         'python', 'java', 'javascript', 'typescript', 'c++', 'c#', 'go', 'rust',
         'swift', 'kotlin', 'scala', 'r', 'matlab', 'sql', 'html', 'css', 'php',
         'ruby', 'perl', 'shell', 'bash', 'powershell', 'vb.net', 'objective-c',
-        'dart', 'elixir', 'clojure', 'haskell', 'lua', 'groovy', 'cobol', 'fortran'
+        'dart', 'elixir', 'clojure', 'haskell', 'lua', 'groovy', 'cobol', 'fortran','pyspark'
+
     ],
     
     'web_frameworks': [

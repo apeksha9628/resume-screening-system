@@ -7,8 +7,7 @@ from typing import Dict, List, Set
 import string
 
 class TextProcessor:
-    """Advanced text processing using NLTK and spaCy"""
-    
+
     def __init__(self):
         """Initialize text processor"""
         self.nlp = self._load_spacy_model()
@@ -318,7 +317,6 @@ class TextProcessor:
     
     def _extract_job_skills(self, text: str) -> List[str]:
         """Extract skills from job description"""
-        # Similar to resume skills extraction but focused on job requirements
         skills = []
         
         # Technical skills patterns
@@ -346,20 +344,21 @@ class TextProcessor:
                     skills.append(skill.title())
         
         return list(set(skills))[:30]  # Remove duplicates and limit
-    
+
     def _determine_experience_level(self, text: str) -> str:
-        """Determine required experience level"""
         text_lower = text.lower()
-        
-        if any(term in text_lower for term in ['senior', '5+ years', '7+ years', 'lead', 'principal']):
-            return 'Senior'
-        elif any(term in text_lower for term in ['mid-level', '3+ years', '4+ years', '2-5 years']):
-            return 'Mid-level'
-        elif any(term in text_lower for term in ['junior', 'entry', 'graduate', '0-2 years', 'fresh']):
+
+        if re.search(r'\b(fresher|0[\+]?|no experience|entry[- ]level)\b', text_lower):
+            return 'Fresher'
+        elif re.search(r'\b(1|2)[\+]?[\s\-]*years?', text_lower):
             return 'Junior'
+        elif re.search(r'\b(3|4|5)[\+]?[\s\-]*years?', text_lower):
+            return 'Mid-level'
+        elif re.search(r'\b(6|7|8|9|10)[\+]?[\s\-]*years?|senior|lead|principal', text_lower):
+            return 'Senior'
         else:
             return 'Not specified'
-    
+
     def _extract_education_requirements(self, text: str) -> List[str]:
         """Extract education requirements"""
         education_requirements = []
@@ -429,6 +428,7 @@ class TextProcessor:
                 break
         
         return company_info
+
     
     def _extract_priority_keywords(self, text: str) -> List[str]:
         """Extract priority keywords that appear frequently"""
@@ -444,3 +444,37 @@ class TextProcessor:
         priority_keywords = [word for word, freq in common_words if freq > 1 and len(word) > 3]
         
         return priority_keywords[:15]  # Top 15 priority keywords
+if __name__ == "__main__":
+    sample_resume = """
+    John Doe is a software engineer with 5+ years of experience in backend development. 
+    Skilled in Python, Django, and RESTful API development. Strong communication and leadership abilities. 
+    Managed projects using Agile methodologies. Holds a Bachelor's degree in Computer Science.
+    """
+
+    sample_job = """
+    Job Title: Senior Backend Developer  
+    Company: Tech Solutions Inc  
+    Location: Remote  
+    Requirements:  
+    - 5+ years of experience in software engineering  
+    - Proficiency in Python and Django  
+    - Experience with RESTful APIs and microservices  
+    - Excellent communication skills  
+    - Bachelor's degree in Computer Science or related field  
+    Responsibilities:  
+    - Design, develop, and maintain scalable backend systems  
+    - Collaborate with cross-functional teams  
+    - Participate in code reviews and mentor junior developers  
+    """
+
+    processor = TextProcessor()
+
+    print("\n=== Resume Processing ===")
+    resume_result = processor.process_resume(sample_resume)
+    for key, value in resume_result.items():
+        print(f"\n{key.upper()}:\n{value}")
+
+    print("\n=== Job Description Analysis ===")
+    job_result = processor.analyze_job_description(sample_job)
+    for key, value in job_result.items():
+        print(f"\n{key.upper()}:\n{value}")

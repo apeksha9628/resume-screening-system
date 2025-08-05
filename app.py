@@ -72,7 +72,12 @@ def job_description_page():
     
     with col1:
         st.subheader("Enter Job Description")
-        
+
+        # 🔧 Fix: Initialize sample_jd_selector if missing
+        if 'sample_jd_selector' not in st.session_state:
+            st.session_state.sample_jd_selector = "Custom"
+
+
         # Sample job descriptions
         st.selectbox(
             "Choose a sample job description (optional)",

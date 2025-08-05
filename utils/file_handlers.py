@@ -6,10 +6,8 @@ import tempfile
 import os
 
 class FileHandler:
-    """Handle file operations for resume processing"""
-    
+
     def __init__(self):
-        """Initialize file handler"""
         self.supported_types = ['pdf', 'docx', 'txt']
     
     def extract_text(self, uploaded_file) -> Optional[str]:

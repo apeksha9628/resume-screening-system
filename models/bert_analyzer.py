@@ -3,7 +3,6 @@ import numpy as np
 import streamlit as st
 from sklearn.metrics.pairwise import cosine_similarity
 
-# Optional imports for BERT functionality
 try:
     from transformers import AutoTokenizer, AutoModel
     import torch
@@ -17,7 +16,6 @@ try:
 except ImportError:
     SENTENCE_TRANSFORMERS_AVAILABLE = False
 
-# Show warning only once
 if not TRANSFORMERS_AVAILABLE and not SENTENCE_TRANSFORMERS_AVAILABLE:
     st.info("ℹ️ Using TF-IDF analysis. For enhanced semantic analysis, advanced ML libraries can be installed separately.")
 
@@ -65,7 +63,7 @@ class BERTAnalyzer:
                 words = text.lower().split()
                 embedding = np.zeros(384)
                 for i, word in enumerate(words[:384]):
-                    embedding[i % 384] += hash(word) % 100 / 100.0
+                    embedding[i % 384] += hash(word) % 10 / 10.0
                 embeddings.append(embedding)
             return np.array(embeddings)
             
@@ -153,8 +151,8 @@ class BERTAnalyzer:
             embeddings = self.get_embeddings(sentences)
             
             # Simple concept extraction based on sentence importance
-            # (In a real implementation, you might use more sophisticated methods)
-            sentence_scores = np.mean(embeddings, axis=1)
+            doc_embedding = np.mean(embeddings, axis=0)
+            sentence_scores = cosine_similarity(embeddings, doc_embedding.reshape(1, -1)).flatten()
             top_indices = np.argsort(sentence_scores)[-5:]  # Top 5 sentences
             
             key_concepts = [sentences[i] for i in top_indices]
@@ -270,3 +268,21 @@ class BERTAnalyzer:
                 sections[section] = text[start:end]
         
         return sections
+if __name__ == "__main__":
+
+    resume_text = """
+    Experienced Data Scientist with a strong background in NLP, deep learning, and PyTorch.
+    Hands-on with transformers, BERT, and cloud platforms like Azure and AWS.
+    """
+
+    job_description = """
+    We are looking for an NLP engineer skilled in BERT, deep learning, PyTorch, and experience
+    working with cloud infrastructure such as AWS or Azure. Understanding of Transformers is required.
+    """
+
+    analyzer = BERTAnalyzer()
+    similarity_score = analyzer.calculate_semantic_similarity(resume_text, job_description)
+    print(f"Semantic Similarity Score: {similarity_score} %")
+
+    semantic_match=analyzer.analyze_skills_semantic_match(resume_text, job_description)
+    print(f"Semantic Match Score: {semantic_match} %")

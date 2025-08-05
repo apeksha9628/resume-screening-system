@@ -1,3 +1,4 @@
+
 import numpy as np
 import streamlit as st
 from typing import Dict, List
@@ -5,8 +6,7 @@ import re
 from collections import Counter
 
 class ATSScorer:
-    """Comprehensive ATS scoring system"""
-    
+
     def __init__(self):
         """Initialize ATS scorer with weights"""
         self.weights = {
@@ -462,3 +462,38 @@ class ATSScorer:
             'sections_missing': list(k for k, v in sections.items() if not v),
             'completeness_score': (sum(sections.values()) / len(sections)) * 100
         }
+if __name__ == "__main__":
+    from models.bert_analyzer import BERTAnalyzer
+    from models.tfidf_matcher import TFIDFMatcher
+
+    # Sample test resume and job description
+    resume = """
+    Data Scientist with experience in Python, NLP, machine learning, and cloud technologies like AWS and Azure.
+    Proficient in PyTorch, TensorFlow, and data visualization.
+    Worked on several projects using BERT and transformers.
+    Master's degree in Computer Science.
+    """
+
+    job_description = """
+    We are looking for a Machine Learning Engineer with 3+ years of experience in NLP and deep learning.
+    Required skills include Python, PyTorch, BERT, and experience with cloud platforms like AWS or Azure.
+    Education required: Master’s in Computer Science or related field.
+    """
+
+    # Initialize all necessary components
+    bert_analyzer = BERTAnalyzer()
+    tfidf_matcher = TFIDFMatcher()
+    scorer = ATSScorer()
+
+    # Run the scoring function
+    result = scorer.calculate_comprehensive_score(resume, job_description, bert_analyzer, tfidf_matcher)
+
+    # Print the results
+    print("✅ ATS Scoring Result:\n")
+    for key, value in result.items():
+        if isinstance(value, dict):
+            print(f"{key}:")
+            for sub_key, sub_value in value.items():
+                print(f"  {sub_key}: {sub_value}")
+        else:
+            print(f"{key}: {value}")

@@ -5,8 +5,7 @@ from datetime import datetime
 from typing import Dict, List, Optional
 
 class ResumeParser:
-    """Advanced resume parsing using NLP"""
-    
+
     def __init__(self):
         """Initialize resume parser with spaCy model"""
         self.nlp = self._load_spacy_model()
@@ -100,12 +99,12 @@ class ResumeParser:
         technical_skills = [
             # Programming languages
             'python', 'java', 'javascript', 'c++', 'c#', 'go', 'rust', 'swift', 'kotlin',
-            'scala', 'r', 'matlab', 'sql', 'html', 'css', 'php', 'ruby', 'perl',
+            'scala', 'r', 'matlab', 'sql', 'html', 'css', 'php', 'ruby', 'perl','pyspark'
             
             # Frameworks and libraries
             'react', 'angular', 'vue', 'django', 'flask', 'spring', 'express', 'node.js',
             'laravel', 'rails', 'asp.net', 'tensorflow', 'pytorch', 'scikit-learn',
-            'pandas', 'numpy', 'matplotlib', 'seaborn', 'opencv',
+            'pandas', 'numpy', 'matplotlib', 'seaborn', 'opencv','hadoop'
             
             # Databases
             'mongodb', 'postgresql', 'mysql', 'redis', 'elasticsearch', 'cassandra',
@@ -145,7 +144,7 @@ class ResumeParser:
                 if skill and len(skill) > 2 and len(skill) < 50:
                     skills.append(skill.title())
         
-        # Use spaCy for entity recognition if available
+        # spaCy for entity recognition if available
         if self.nlp:
             doc = self.nlp(text)
             for ent in doc.ents:
@@ -180,8 +179,6 @@ class ResumeParser:
             matches = re.findall(pattern, experience_section, re.IGNORECASE)
             date_ranges.extend(matches)
         
-        # Try to extract job titles and companies
-        # This is a simplified extraction - in practice, you'd want more sophisticated parsing
         job_title_patterns = [
             r'(software engineer|developer|analyst|manager|director|coordinator|specialist|consultant|architect|lead|senior|junior)',
             r'([A-Z][a-z]+\s+[A-Z][a-z]+)(?=\s+at\s+)'
@@ -324,7 +321,6 @@ class ResumeParser:
     
     def extract_summary(self, text: str) -> str:
         """Extract professional summary"""
-        # Look for summary section
         summary_section = self._extract_section(text, 'summary')
         if summary_section:
             return summary_section[:500]  # Limit length
@@ -402,3 +398,49 @@ class ResumeParser:
         end = min(next_sections) if next_sections else len(text)
         
         return text[start:end].strip()
+
+
+if __name__ == "__main__":
+    sample_resume_text = """
+    John Doe
+    Email: johndoe@example.com
+    Phone: (123) 456-7890
+    LinkedIn: linkedin.com/in/johndoe
+    GitHub: github.com/johndoe
+    Location: San Francisco, CA
+
+    SUMMARY
+    Software engineer with 5+ years of experience in developing backend systems.
+
+    SKILLS
+    Python, Django, REST APIs, PostgreSQL, AWS, Docker, Kubernetes
+
+    EXPERIENCE
+    Software Engineer at ABC Corp (2019 - Present)
+    - Developed scalable microservices.
+    - Improved API response time by 30%.
+
+    EDUCATION
+    Bachelor of Science in Computer Science, XYZ University, 2015
+
+    PROJECTS
+    Inventory Management System - Built using Django and PostgreSQL.
+
+    CERTIFICATIONS
+    AWS Certified Solutions Architect
+
+    LANGUAGES
+    English, Spanish
+
+    ACHIEVEMENTS
+    Awarded Employee of the Month for 3 consecutive quarters.
+    Reduced system downtime by 25%.
+    """
+
+    parser = ResumeParser()
+    result = parser.parse_resume(sample_resume_text)
+
+    # Print parsed output
+    for key, value in result.items():
+        print(f"\n=== {key.upper()} ===")
+        print(value if value else "None")

@@ -4,8 +4,7 @@ import re
 import random
 
 class ImprovementGenerator:
-    """Generate personalized improvement suggestions for resumes"""
-    
+
     def __init__(self):
         """Initialize improvement generator"""
         self.suggestion_types = [
@@ -373,7 +372,6 @@ class ImprovementGenerator:
         
         return priority_suggestions[:6]  # Limit to 6 priority suggestions
     
-    # Helper methods
     def _extract_job_skills(self, job_description: str) -> List[str]:
         """Extract skills from job description"""
         # Common technical skills
