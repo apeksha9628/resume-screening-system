@@ -13,6 +13,14 @@ from scoring.ats_scorer import ATSScorer
 from scoring.improvement_generator import ImprovementGenerator
 from utils.file_handlers import FileHandler
 from data.sample_job_descriptions import SAMPLE_JOB_DESCRIPTIONS
+import spacy
+
+try:
+    nlp = spacy.load("en_core_web_sm")
+except OSError:
+    from spacy.cli import download
+    download("en_core_web_sm")
+    nlp = spacy.load("en_core_web_sm")
 
 # Page configuration
 st.set_page_config(
